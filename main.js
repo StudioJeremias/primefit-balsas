@@ -6,7 +6,7 @@ $("[data-year]").textContent=new Date().getFullYear();
 $$("h2").forEach(el=>{const w=el.textContent.trim().split(/\s+/);el.dataset.w="";el.replaceChildren(...w.flatMap((x,i)=>{const o=document.createElement("span"),n=document.createElement("span");o.className="w";o.style.setProperty("--i",i);n.textContent=x;o.append(n);return i?[" ",o]:[o]}))});
 // menu
 const nav=$(".nav"),bg=$(".nav__burger"),abre=v=>{nav.classList.toggle("open",v);bg.setAttribute("aria-expanded",v);bg.setAttribute("aria-label",v?"Fechar menu":"Abrir menu")};
-bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));
+bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));addEventListener("keydown",e=>{if(e.key=="Escape"&&nav.classList.contains("open")){abre(false);bg.focus()}});
 // horário de Balsas
 const H=[[9,12],[5.5,22],[5.5,22],[5.5,22],[5.5,22],[5.5,22],[8,18]],hh=h=>(h|0)+"h"+(h%1?"30":"");
 const hora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Fortaleza",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -14,9 +14,6 @@ const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),h=+p.hour
 document.body.classList.toggle("on",on);$("[data-est]").textContent=e;$("[data-status]").textContent=s;$("[data-status2]").textContent=e+", "+s;
 $$(".cols li").forEach(l=>{const t=+l.dataset.d==d;l.classList.toggle("hoje",t);l.querySelector(".agora")?.remove();if(t&&on){const a=document.createElement("i");a.className="agora"+(o[1]-h<3.5?" cima":"");a.style.top=(h-5)/17*100+"%";l.querySelector(".tr").append(a)}})};
 hora();setInterval(hora,6e4);
-// escolha a raia
-const rs=$$(".raias button"),vai=b=>{rs.forEach(x=>x.setAttribute("aria-pressed",x==b));const m=b.dataset.m,c=$("[data-conta]");c.textContent=m;c.classList.remove("muda");void c.offsetWidth;c.classList.add("muda");$("[data-soma]").href=wa(`Olá! Vi o site da Prime Fit e tenho interesse em ${m}. Como funciona?`)};
-rs.forEach(b=>b.onclick=()=>vai(b));vai(rs[0]);nova($("[data-soma]"));
 // tocar na logo repete a corrida
 const lg=$(".topo__l");lg.onclick=()=>lg.getAnimations({subtree:true}).forEach(a=>{a.cancel();a.play()});
 // a logo do menu e o WhatsApp aparecem quando a logo grande sai da tela
